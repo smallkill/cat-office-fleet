@@ -32,6 +32,7 @@ builtin: WebSearch, WebFetch  # --tools: the only built-in tools the model can s
 allow: WebSearch, WebFetch    # --allowedTools: allowed without asking; Bash rules = exact full commands
 add_dirs: /abs/a, /abs/b      # --add-dir: extra readable dirs (absolute, comma separated)
 memory: false                 # true: memory.md is fed to the system prompt and Edit(memory.md) is auto-allowed
+notify_full: false            # true: the optional Telegram completion push carries the full result (<=3500 chars) instead of 5 lines / 400 chars
 router: true                  # only for the router bot (exactly one, id "router")
 ---
 ## Role (the router dispatches based on this section)   <- "## Role" or "## 職責"; the router reads exactly this text

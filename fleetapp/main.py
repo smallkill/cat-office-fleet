@@ -82,8 +82,11 @@ def build_notice(task, bot):
     prompt = one(" ".join((task["text"] or "").split()), 60)
     ok = task["status"] == "done"
     body = (task["result"] or "").strip()
-    lines = [l for l in body.splitlines() if l.strip()][:5]
-    snippet = one("\n".join(lines), 400)
+    if bot.get("notify_full"):   # e.g. a news digest with links: keep blank-line separators; 3500 < Telegram's 4096 limit
+        snippet = one(body, 3500)
+    else:
+        lines = [l for l in body.splitlines() if l.strip()][:5]
+        snippet = one("\n".join(lines), 400)
     return (f"{bot['emoji']} {bot['name']} {'done' if ok else 'failed'}\n"
             f"Task #{task['id']}: {prompt}\n\n{snippet}")
 

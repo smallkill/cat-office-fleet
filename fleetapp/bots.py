@@ -6,6 +6,7 @@ BOT.md = front matter(key: value)+ Markdown 內文。欄位:
   allow:   免詢問自動放行的規則(--allowedTools),Bash 規則必須是「完整指令」
   add_dirs: 額外可讀目錄(--add-dir);cwd(bots/<id>)與 add_dirs 內的讀取是自動允許的
   memory:  true 才會把 memory.md 餵給 Bot 並開放它 Edit
+  notify_full: true = Telegram 完成推播送完整結果(上限 3500 字),不截成前 5 行/400 字
 新增 Bot 只要新增資料夾與 BOT.md,重啟服務即可(見 README)。
 """
 import re
@@ -56,6 +57,7 @@ def load_bots():
             "allow": _split_list(meta.get("allow", "")),
             "add_dirs": [p.strip() for p in meta.get("add_dirs", "").split(",") if p.strip()],
             "memory": meta.get("memory") == "true",
+            "notify_full": meta.get("notify_full") == "true",   # full result in the Telegram notice (see main.build_notice)
             "body": body,
             "dir": str(d),
             "description": _job(body),   # the "## Role" section: read by the router and shown in the UI
